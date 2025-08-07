@@ -1,0 +1,897 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع شخصي | متخصص غسيل السيارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* التصميم العام للرأس */
+        header {
+            background: linear-gradient(to right, #000, #222);
+            padding: 20px 0;
+            border-bottom: 2px solid #ff0000;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #ff0000;
+            margin-left: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo-text span {
+            color: #ff0000;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        nav ul li a:hover {
+            color: #ff0000;
+        }
+        
+        /* قسم البطل */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3') no-repeat center center/cover;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(255,0,0,0.5);
+        }
+        
+        .hero h1 span {
+            color: #ff0000;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #ddd;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin: 10px;
+            border: 2px solid #ff0000;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff;
+        }
+        
+        .btn-outline:hover {
+            background: #fff;
+            color: #000;
+        }
+
+
+/* الأقسام العامة */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #ff0000;
+        }
+        
+        /* قسم المهارات */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0000;
+            box-shadow: 0 10px 20px rgba(255,0,0,0.1);
+        }
+        
+        .skill-card i {
+            font-size: 3rem;
+            color: #ff0000;
+            margin-bottom: 20px;
+        }
+        
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .skill-card p {
+            color: #ccc;
+        }
+        
+        /* قسم الشهادات */
+        .certificates {
+            background: #111;
+        }
+        
+        .certificates-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .certificate-card {
+            background: #000;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .certificate-card:hover {
+            transform: scale(1.03);
+            border-color: #ff0000;
+        }
+        
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #ff0000;
+        }
+        
+        .certificate-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .certificate-card .issuer {
+            color: #ff0000;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .certificate-card .date {
+            color: #aaa;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .certificate-image {
+            width: 100%;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+        
+        .certificate-image:hover {
+            transform: scale(1.05);
+            border-color: #ff0000;
+        }
+        
+        /* قسم الشركات */
+        .companies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .company-card {
+            background: #000;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            position: relative;
+
+
+overflow: hidden;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255,0,0,0.1);
+        }
+        
+        .company-name {
+            background: #ffcc00; /* اللون الأصفر */
+            color: #ff0000; /* اللون الأحمر */
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .company-position {
+            color: #ff0000;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .company-period {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم معرض الصور */
+        .gallery {
+            background: #111;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(255,0,0,0.3);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* قسم الفيديوهات */
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+        
+        .video-card {
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(255,0,0,0.3);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.1);
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover .play-icon {
+            background: #ff0000;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+
+
+color: #fff;
+        }
+        
+        .video-info p {
+            color: #ccc;
+        }
+        
+        /* قسم الاتصال */
+        .contact {
+            background: #111;
+            text-align: center;
+        }
+        
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #ff0000;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            background: #fff;
+            color: #ff0000;
+        }
+        
+        /* التذييل */
+        footer {
+            background: #000;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 2px solid #ff0000;
+        }
+        
+        footer p {
+            color: #aaa;
+        }
+        
+        /* التجاوبية */
+        @media (max-width: 992px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .videos-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 0;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero {
+                padding: 130px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+            
+            .certificates-container,
+            .companies-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الرأس -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="logo-text">
+                        lamjed <span>bouhouchi</span>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#skills">المهارات</a></li>
+                        <li><a href="#certificates">الشهادات</a></li>
+                        <li><a href="#gallery">معرض الأعمال</a></li>
+                        <li><a href="#videos">الفيديوهات</a></li>
+                        <li><a href="#companies">الشركات</a></li>
+                        <li><a href="#contact">الاتصال</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+<!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>خبير في <span>غسيل وتلميع السيارات</span></h1>
+                <p>أكثر من 10 سنوات خبرة في تقديم خدمات غسيل وتلميع السيارات باحترافية عالية، باستخدام أحدث التقنيات وأجود المواد</p>
+                <a href="#gallery" class="btn">معرض أعمالي</a>
+                <a href="#videos" class="btn btn-outline">مشاهدة الفيديوهات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>مهاراتي الاحترافية</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <i class="fas fa-shower"></i>
+                    <h3>الغسيل الخارجي المتكامل</h3>
+                    <p>غسيل خارجي شامل باستخدام مواد عالية الجودة وطرق متطورة تضمن نظافة السيارة دون خدش الطلاء أو التأثير على اللمعان</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-wind"></i>
+                    <h3>التجفيف بالهواء النقي</h3>
+                    <p>تقنية تجفيف متطورة باستخدام الهواء النقي لمنع ظهور البقع المائية والحفاظ على لمعان السيارة</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-spray-can"></i>
+                    <h3>التلميع الاحترافي</h3>
+                    <p>خدمات تلميع متخصصة لإزالة الخدوش البسيطة واستعادة لمعان الطلاء الأصلي للسيارة</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-soap"></i>
+                    <h3>التنظيف الداخلي الشامل</h3>
+                    <p>تنظيف داخلي عملي للسجاد والمقاعد والزجاج وتنظيف وتعطير نظام التكييف باستخدام معدات متخصصة</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-prescription-bottle"></i>
+                    <h3>معالجة البقع الصعبة</h3>
+                    <p>إزالة كافة أنواع البقع الصعبة من المقاعد والسجاد باستخدام مواد آمنة وفعالة</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-car-battery"></i>
+                    <h3>خدمات إضافية</h3>
+                    <p>تلميع الإطارات، تنظيف المحرك، حماية الطلاء، إزالة الروائح الكريهة، وتلميع الزجاج الأمامي والخلفي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشهادات -->
+    <section class="certificates" id="certificates">
+        <div class="container">
+            <div class="section-title">
+                <h2>شهاداتي المهنية</h2>
+            </div>
+            <div class="certificates-container">
+                <div class="certificate-card">
+                    <h3>دبلوم متخصص في العناية بالسيارات</h3>
+                    <span class="issuer">أكاديمية العناية بالمركبات الدولية</span>
+                    <span class="date">2020</span>
+                    <p>برنامج متخصص في أحدث تقنيات غسيل وتلميع السيارات، العناية بالطلاء، وإزالة الخدوش البسيطة</p>
+                    <img src="photo_2025-08-06_23-52-43.jpg" alt="شهادة في العناية بالسيارات" class="certificate-image">
+                </div>
+                <div class="certificate-card">
+                    <h3>شهادة فني معالجة بقع السيارات</h3>
+                    <span class="issuer">مركز تدريب العناية بالسيارات</span>
+                    <span class="date">2018</span>
+                    <p>تدريب متقدم على إزالة أصعب البقع من مقاعد الجلد والقماش باستخدام مواد آمنة وفعالة</p>
+                    <img src="photo_2025-08-06_23-52-39.jpg" alt="شهادة معالجة البقع" class="certificate-image">
+
+
+</div>
+                <div class="certificate-card">
+                    <h3>شهادة أخصائي تلميع سيارات</h3>
+                    <span class="issuer">المعهد الأوروبي للعناية بالمركبات</span>
+                    <span class="date">2017</span>
+                    <p>برنامج تدريبي متقدم في تقنيات التلميع الاحترافي واستخدام معدات التلميع المتطورة</p>
+                    <img src="photo_2025-08-06_23-52-27.jpg" alt="شهادة تلميع السيارات" class="certificate-image">
+                </div>
+                <div class="certificate-card">
+                    <h3>شهادة سلامة استخدام الكيماويات</h3>
+                    <span class="issuer">الهيئة العامة للسلامة المهنية</span>
+                    <span class="date">2016</span>
+                    <p>شهادة في التعامل الآمن مع المواد الكيميائية المستخدمة في تنظيف السيارات وحماية البيئة</p>
+                    <img src="photo_2025-08-07_13-37-28.jpg" alt="شهادة السلامة المهنية" class="certificate-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الصور -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>معرض أعمالي</h2>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="photo_2025-08-07_13-37-36.jpg" alt="غسيل سيارة فاخرة">
+                    <div class="gallery-caption">غسيل سيارة فاخرة</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-08-07_13-37-48.jpg" alt="تلميع السيارة">
+                    <div class="gallery-caption">تلميع احترافي</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-08-07_13-37-56.jpg" alt="تنظيف داخلي">
+                    <div class="gallery-caption">تنظيف داخلي شامل</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-04-14_22-04-56.jpg" alt="خدمة غسيل متكاملة">
+                    <div class="gallery-caption">خدمة غسيل متكاملة</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-04-14_22-04-32.jpg" alt="نتيجة التلميع">
+                    <div class="gallery-caption">نتيجة التلميع</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-04-14_22-04-26.jpg" alt="غسيل المحرك">
+                    <div class="gallery-caption">تنظيف المحرك</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-04-14_22-05-11.jpg" alt="قبل وبعد">
+                    <div class="gallery-caption">قبل وبعد الغسيل</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2025-04-14_22-04-39.jpg" alt="عمل جماعي">
+                    <div class="gallery-caption">عمل جماعي احترافي</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- قسم الفيديوهات -->
+    <section id="videos">
+        <div class="container">
+            <div class="section-title">
+                <h2>فيديوهات توضيحية</h2>
+            </div>
+            <div class="videos-container">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="video_2025-04-14_22-05-24.mp4" alt="عملية الغسيل">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>عملية الغسيل المتكامل</h3>
+                        <p>فيديو يوضح خطوات الغسيل المتكامل للسيارات باحترافية عالية</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="video_2025-05-13_14-11-50.mp4" alt="التلميع الاحترافي">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>التلميع الاحترافي</h3>
+                        <p>كيفية تلميع السيارة باستخدام أحدث التقنيات للحصول على أفضل نتيجة</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="video_2025-08-07_13-46-21.mp4" alt="تنظيف داخلي">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>التنظيف الداخلي الشامل</h3>
+                        <p>طريقة تنظيف مقاعد السيارة والسجاد وإزالة البقع الصعبة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشركات -->
+    <section id="companies">
+        <div class="container">
+            <div class="section-title">
+                <h2>خبراتي العملية</h2>
+            </div>
+            <div class="companies-container">
+                <div class="company-card">
+                    <div class="company-name">مرسيدس بنز</div>
+                    <div class="company-position">مدير قسم التلميع</div>
+                    <div class="company-period">2020 - حتى الآن</div>
+                    <p>الإشراف على فريق عمل مكون من 12 موظف وتقديم خدمات التلميع المتقدمة للسيارات الفاخرة</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">   best car wash</div>
+                    <div class="company-position">أخصائي غسيل وتلميع</div>
+                    <div class="company-period">2017 - 2020</div>
+                    <p>تقديم خدمات الغسيل والتلميع الاحترافي وتدريب الموظفين الجدد على أحدث التقنيات</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">مركز دلتا للعناية بالسيارات</div>
+                    <div class="company-position">فني غسيل متقدم</div>
+                    <div class="company-period">2014 - 2017</div>
+                    <p>القيام بأعمال الغسيل المتقدم والتنظيف الداخلي للسيارات وتقديم خدمات إزالة البقع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="contact" id="contact">
+        <div class="container">
+
+
+<div class="section-title">
+                <h2>تواصل معي</h2>
+            </div>
+            <div class="contact-info">
+                <p>هل ترغب في الحصول على خدمات غسيل وتلميع احترافية لسيارتك؟ تواصل معي الآن!</p>
+                <p><i class="fas fa-phone"></i> الجوال: +49 163 1666435</p>
+                <p><i class="fas fa-envelope"></i> البريد الإلكتروني: aufbereitung.bouhouchi@gmail.com</p>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-snapchat"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2023 | موقع عبدالرحمن العمري - خبير غسيل وتلميع السيارات</p>
+        </div>
+    </footer>
+
+    <script>
+        // تنعيم التمرير عند النقر على روابط التنقل
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // إضافة تأثير عند التمرير
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = '#000';
+                header.style.boxShadow = '0 2px 10px rgba(255, 0, 0, 0.3)';
+            } else {
+                header.style.backgroundColor = 'transparent';
+                header.style.boxShadow = 'none';
+            }
+        });
+        
+        // تأثيرات للصور عند الظهور
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.skill-card, .certificate-card, .company-card, .gallery-item, .video-card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
